@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahammad Shahibaj — SEO Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0D0D0D;
+    --ink-warm:#17140F;
+    --paper:#F2EEE3;
+    --dim:#9C9686;
+    --coral:#FF4D3B;
+    --teal:#00C9A7;
+    --violet:#7B4FFF;
+    --gold:#FFB800;
+    --rule: rgba(242,238,227,0.14);
+    --maxw: 1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--coral);color:var(--ink);}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  @media (max-width:720px){.wrap{padding:0 20px;}}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(13,13,13,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .word mark{}
+  .wordmark{font-family:'Fraunces',serif;font-size:20px;font-weight:600;text-decoration:none;}
+  .wordmark span{color:var(--coral);}
+  .navlinks{display:flex;gap:32px;list-style:none;margin:0;padding:0;}
+  .navlinks a{text-decoration:none;font-size:15px;color:var(--paper);opacity:0.82;transition:opacity .15s;}
+  .navlinks a:hover{opacity:1;}
+  @media (max-width:640px){.navlinks{display:none;}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 88px;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:56px;}}
+
+  .hero h1{
+    font-size:clamp(34px,4.6vw,54px);
+    line-height:1.08;
+    max-width:16ch;
+  }
+  .hero p.sub{
+    margin-top:24px;
+    max-width:46ch;
+    font-size:17px;
+    color:var(--paper);
+    opacity:0.82;
+  }
+  .cta-row{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:13px 24px;border-radius:2px;
+    font-size:15px;font-weight:500;text-decoration:none;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--coral);color:var(--ink);}
+  .btn-primary:hover{opacity:0.92;}
+  .btn-ghost{border:1px solid var(--rule);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--paper);}
+
+  /* AI answer mock — the one bold visual moment */
+  .ai-mock{
+    background:var(--ink-warm);
+    border:1px solid var(--rule);
+    padding:28px;
+    opacity:0;
+    animation:rise .7s ease-out .15s forwards;
+  }
+  @keyframes rise{ from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+  .ai-mock .q{
+    font-size:13px;color:var(--dim);
+    display:flex;gap:8px;align-items:center;margin-bottom:16px;
+  }
+  .ai-mock .q .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none;}
+  .ai-mock .answer{font-size:15px;line-height:1.7;color:var(--paper);opacity:0.92;}
+  .ai-mock .answer .named{
+    background:rgba(255,184,0,0.14);
+    border-bottom:1px solid var(--gold);
+    padding:0 2px;
+  }
+  .ai-mock .cite{
+    margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);
+    font-size:13px;color:var(--teal);display:flex;align-items:center;gap:8px;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:88px 0;border-top:1px solid var(--rule);}
+  .section-head{max-width:52ch;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3vw,34px);}
+  .section-head p{margin-top:14px;color:var(--paper);opacity:0.78;font-size:16px;}
+
+  /* ---------- Services ---------- */
+  .service-list{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule);}
+  .service{
+    padding:26px 0;border-bottom:1px solid var(--rule);
+    display:grid;grid-template-columns:1fr;gap:6px;
+  }
+  .service:nth-child(odd){padding-right:32px;}
+  .service:nth-child(even){padding-left:32px;}
+  @media (max-width:800px){
+    .service-list{grid-template-columns:1fr;}
+    .service:nth-child(odd),.service:nth-child(even){padding-left:0;padding-right:0;}
+  }
+  .service h3{font-size:18px;font-weight:600;font-family:'IBM Plex Sans',sans-serif;}
+  .service p{margin:0;font-size:15px;color:var(--paper);opacity:0.72;max-width:42ch;}
+
+  /* ---------- Results ---------- */
+  .results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);}
+  @media (max-width:700px){.results-grid{grid-template-columns:1fr;}}
+  .result-card{background:var(--ink);padding:36px;}
+  .result-card .tag{font-size:13px;color:var(--dim);margin-bottom:14px;}
+  .result-card .rnum{font-family:'Fraunces',serif;font-size:clamp(32px,4vw,44px);color:var(--gold);line-height:1;margin-bottom:12px;}
+  .result-card p{margin:0;font-size:15px;color:var(--paper);opacity:0.82;max-width:36ch;}
+
+  /* ---------- Experience timeline ---------- */
+  .timeline{border-top:1px solid var(--rule);}
+  .tl-row{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--rule);}
+  @media (max-width:640px){.tl-row{grid-template-columns:1fr;gap:8px;}}
+  .tl-when{font-size:14px;color:var(--teal);white-space:nowrap;}
+  .tl-what h3{font-size:18px;font-weight:600;font-family:'IBM Plex Sans',sans-serif;margin-bottom:8px;}
+  .tl-what p{margin:0;font-size:15px;color:var(--paper);opacity:0.75;max-width:56ch;}
+
+  /* ---------- Skills & Tools ---------- */
+  .skill-rows{border-top:1px solid var(--rule);}
+  .skill-row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:22px 0;border-bottom:1px solid var(--rule);}
+  @media (max-width:700px){.skill-row{grid-template-columns:1fr;gap:8px;}}
+  .skill-cat{font-size:14px;color:var(--teal);font-weight:500;}
+  .skill-tags{font-size:15px;color:var(--paper);opacity:0.82;max-width:64ch;}
+
+  .cert-block{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;}
+  @media (max-width:700px){.cert-block{grid-template-columns:1fr;gap:32px;}}
+  .cert-block h4{font-size:14px;font-weight:600;color:var(--violet);margin:0 0 14px;}
+  .cert-block ul{margin:0;padding:0;list-style:none;}
+  .cert-block li{
+    font-size:14.5px;color:var(--paper);opacity:0.78;
+    padding:10px 0;border-bottom:1px solid var(--rule);
+  }
+  .cert-block li:last-child{border-bottom:none;}
+
+  /* ---------- Process ---------- */
+  .process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+  @media (max-width:800px){.process-row{grid-template-columns:1fr;}}
+  .step{position:relative;padding:0 24px 0 0;border-right:1px solid var(--rule);}
+  .step:last-child{border-right:none;}
+  @media (max-width:800px){
+    .step{border-right:none;border-left:1px solid var(--rule);padding:0 0 40px 24px;}
+  }
+  .step .n{font-family:'Fraunces',serif;font-size:15px;color:var(--violet);margin-bottom:14px;}
+  .step h3{font-size:17px;font-weight:600;font-family:'IBM Plex Sans',sans-serif;margin-bottom:8px;}
+  .step p{margin:0;font-size:14.5px;color:var(--paper);opacity:0.7;}
+
+  /* ---------- Principles ---------- */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  @media (max-width:800px){.principles{grid-template-columns:1fr;}}
+  .principle{border-top:1px solid var(--rule);padding-top:20px;}
+  .principle p{margin:0;font-size:15.5px;color:var(--paper);opacity:0.85;}
+
+  /* ---------- CTA ---------- */
+  .cta-section{text-align:left;}
+  .cta-section h2{font-size:clamp(28px,4vw,40px);max-width:18ch;}
+  .cta-section p{margin-top:16px;max-width:44ch;opacity:0.78;font-size:16px;}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--rule);padding:40px 0;}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .foot-row .wordmark{font-size:16px;}
+  .foot-row .tagline{font-size:13px;color:var(--dim);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="wordmark" href="#top">Mahammad <span>Shahibaj</span></a>
+    <ul class="navlinks">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" style="border-top:none;">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>When someone asks an AI where to go, does your name come up?</h1>
+        <p class="sub">I build technical SEO, AEO, and GEO strategy for businesses that need to be found — in search results, and in the answers AI gives instead of them.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#work">See the work</a>
+          <a class="btn btn-ghost" href="#contact">Start a project</a>
+          <a class="btn btn-ghost" href="resume.pdf" download>Download résumé</a>
+        </div>
+      </div>
+      <div class="ai-mock">
+        <div class="q"><span class="dot"></span>best mobile massage therapist near me</div>
+        <div class="answer">AI answer engines don't rank ten blue links — they pick <span class="named">one or two names</span> to say out loud. GEO work decides whether that name is yours.</div>
+        <div class="cite">Illustrative — not a specific client result</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What I do</h2>
+        <p>Eight areas of focus, all pointed at the same outcome: being found, cited, and trusted — by search engines, and by the AI systems now standing in front of them.</p>
+      </div>
+      <div class="service-list">
+        <div class="service">
+          <h3>Technical SEO</h3>
+          <p>Crawl, index, and site-health fixes so search engines can actually find and rank your pages.</p>
+        </div>
+        <div class="service">
+          <h3>AEO — Answer Engine Optimization</h3>
+          <p>Structuring content so voice assistants and answer boxes quote you directly.</p>
+        </div>
+        <div class="service">
+          <h3>GEO — Generative Engine Optimization</h3>
+          <p>Getting your business named and cited inside AI-generated answers, not just search results.</p>
+        </div>
+        <div class="service">
+          <h3>E-E-A-T / YMYL</h3>
+          <p>Building the experience, expertise, authority, and trust signals that matter most for finance, health, and nonprofit sites.</p>
+        </div>
+        <div class="service">
+          <h3>Schema Markup</h3>
+          <p>Structured data that helps machines understand what your pages mean, not just what they say.</p>
+        </div>
+        <div class="service">
+          <h3>Core Web Vitals</h3>
+          <p>Speed and stability fixes that keep visitors — and rankings — from dropping off.</p>
+        </div>
+        <div class="service">
+          <h3>Local SEO</h3>
+          <p>Showing up in the map pack and local results where your customers are already searching.</p>
+        </div>
+        <div class="service">
+          <h3>Link Building</h3>
+          <p>Earning the citations and backlinks that tell search engines your site is worth trusting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work / Results -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Track record</h2>
+        <p>Results from managing SEO and AEO strategy across a multi-client portfolio. Client names stay confidential — the numbers are real.</p>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="tag">Nonprofit</div>
+          <div class="rnum">488K+</div>
+          <p>impressions, with 61.8K organic sessions and 10.8K clicks. #1 keyword rankings doubled from 5 to 10.</p>
+        </div>
+        <div class="result-card">
+          <div class="tag">Healthcare</div>
+          <div class="rnum">+1,200%</div>
+          <p>growth in monthly organic sessions (352 → 4.6K). Page-1 keyword rankings improved from 1 to 6.</p>
+        </div>
+        <div class="result-card">
+          <div class="tag">Mental Health · YMYL</div>
+          <div class="rnum">+3,600%</div>
+          <p>organic visibility, with average rankings improving 46 positions (78 → 32) and most tracked keywords reaching Top 10.</p>
+        </div>
+        <div class="result-card">
+          <div class="tag">Logistics / 3PL</div>
+          <div class="rnum">10+</div>
+          <p>commercial-intent keywords in Top 5 positions across Los Angeles, Dallas, and Austin — multi-location search dominance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p>5.5+ years across agency and independent work.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-when">Jul 2026 – Present</div>
+          <div class="tl-what">
+            <h3>Independent Freelance Digital Marketing &amp; SEO</h3>
+            <p>Self-employed. Technical SEO audits, keyword and backlink audits, and end-to-end Google Search Ads management for clients.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-when">May 2023 – Feb 2026</div>
+          <div class="tl-what">
+            <h3>SEO Strategist — MyHeartCreative</h3>
+            <p>Owned end-to-end SEO &amp; AEO strategy across 16+ B2B and local client accounts — technical audits, on-page and off-page execution, schema/entity structuring for AI-search visibility, and performance reporting.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-when">Feb 2023 – Apr 2023</div>
+          <div class="tl-what">
+            <h3>SEO Executive — Weblix Solutions</h3>
+            <p>On-page and technical SEO across multiple client websites — keyword research, competitor gap analysis, and technical audits to resolve crawl and indexing issues.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-when">May 2022 – Oct 2022</div>
+          <div class="tl-what">
+            <h3>Freelance SEO Consultant</h3>
+            <p>End-to-end SEO strategy for local business clients — on-page optimization, content strategy, and authority link building.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-when">Jan 2020 – Feb 2022</div>
+          <div class="tl-what">
+            <h3>Digital Marketing Executive — Imastone Point Education LLP</h3>
+            <p>On-page and off-page SEO campaigns alongside Google Ads management, working cross-functionally with marketing and development teams.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Tools -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Skills &amp; tools</h2>
+        <p>What's behind the strategy — the specific skills and platforms used day to day.</p>
+      </div>
+      <div class="skill-rows">
+        <div class="skill-row">
+          <div class="skill-cat">Strategy &amp; AEO/GEO</div>
+          <div class="skill-tags">SEO Strategy, AEO/GEO, High-Intent &amp; BOFU Keyword Mapping, Search Intent Mapping, Entity-Based Optimization, Content Gap &amp; Competitor Analysis, SERP Analysis</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Technical SEO</div>
+          <div class="skill-tags">Technical SEO Audits, Crawlability &amp; Indexation, Site Architecture, Core Web Vitals, XML Sitemaps, robots.txt, Schema Markup &amp; Structured Data</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">On-Page &amp; Content</div>
+          <div class="skill-tags">On-Page SEO, Internal Linking, Metadata Optimization, E-E-A-T Optimization, YMYL Content Optimization, Featured Snippet Optimization</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Off-Page &amp; Digital PR</div>
+          <div class="skill-tags">Link Building Strategy, Digital PR &amp; Citation Strategy, Authority Development, Google Business Profile Optimization, Local SEO, NAP Consistency</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Analytics &amp; Reporting</div>
+          <div class="skill-tags">Google Analytics 4, Google Search Console, Google Tag Manager, SEO Reporting, KPI Tracking, Data Analysis</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Tools &amp; Platforms</div>
+          <div class="skill-tags">Ahrefs, SEMrush, SE Ranking, Screaming Frog, BrightLocal, WordPress (Yoast, Rank Math)</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Paid Marketing</div>
+          <div class="skill-tags">Google Ads (Search &amp; Display), Facebook Ads, LinkedIn Ads</div>
+        </div>
+      </div>
+
+      <div class="cert-block">
+        <div class="cert-col">
+          <h4>Certifications</h4>
+          <ul>
+            <li>Advanced Digital Marketing Certification Programs — Digital Academy 360</li>
+            <li>Social Media Certification Program — Digital Academy 360</li>
+            <li>Bing Ads Certification</li>
+            <li>Omnichannel Marketing Virtual Experience Program</li>
+            <li>Content SEO — SE Ranking</li>
+          </ul>
+        </div>
+        <div class="cert-col">
+          <h4>Education</h4>
+          <ul>
+            <li>Bachelor of Business Management (BBM) — Gulbarga University, 2017</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How a project runs</h2>
+        <p>Four stages, in order. Nothing gets recommended before it's been checked.</p>
+      </div>
+      <div class="process-row">
+        <div class="step">
+          <div class="n">01</div>
+          <h3>Audit</h3>
+          <p>A full technical, content, and competitor review — what's broken, what's working, and what's being left on the table.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>Strategy</h3>
+          <p>A prioritized action plan, ranked by impact and effort, not a generic checklist.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>Execution</h3>
+          <p>Fixes and content go live in order of priority, with changes tracked against a baseline.</p>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <h3>Reporting</h3>
+          <p>Plain-language reporting on what moved, why, and what's next — no vanity metrics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section id="principles">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How I work</h2>
+      </div>
+      <div class="principles">
+        <div class="principle"><p>Every recommendation is backed by data — crawl reports, search console, or competitor benchmarks — not guesswork.</p></div>
+        <div class="principle"><p>Strategy accounts for how people search now: through Google, through voice, and increasingly through AI-generated answers.</p></div>
+        <div class="principle"><p>Reporting stays in plain language. If a number doesn't affect the business, it doesn't make the report.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="cta-section">
+    <div class="wrap">
+      <h2>Have a site that should be showing up more?</h2>
+      <p>Send a brief note about the site and the goal — I'll follow up with what I'd look at first.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:shahbazvalibu5@gmail.com">shahbazvalibu5@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mahmmad-shahibaj/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <a class="wordmark" href="#top">Mahammad <span>Shahibaj</span></a>
+  </div>
+</footer>
+
+</body>
+</html>
